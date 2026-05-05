@@ -1,44 +1,48 @@
-import {createSlice} from '@reduxjs/toolkit'
+import { createSlice } from '@reduxjs/toolkit'
 
 const searchSlice = createSlice({
     name: "search",
     initialState: {
-        query:'',
-        activeTab:'photos',
-        result:[],
+        query: 'cat',
+        activeTab: 'photos',
+        results: [],
         loading: false,
         error: null
-    }, 
-    reducers:{
-        setQuery(state, action){
-           state.query = action.payload
+    },
+    reducers: {
+        setQuery(state, action) {
+            state.query = action.payload
         },
-
-        setActiveTabs(state, action){
-           state.activeTab = action.payload
+        setActiveTabs(state, action) {
+            state.activeTab = action.payload
         },
-
-        setResults(state, action){
+        setResults(state, action) {
             state.results = action.payload
-            state.loading = false 
+            state.loading = false
         },
-
-        setLoading(state, action){
-          state.loading = true
-          state.error = null
+        setLoading(state) {
+            state.loading = true
+            state.error = null
         },
-
-        setError(state, action){
-         state.error = action.payload
-         state.loading = false
+        setError(state, action) {
+            state.error = action.payload
+            state.loading = false
         },
-
         clearResults(state) {
             state.results = []
         }
     }
 })
 
-export const {setQuery, setActiveTabs, setResults, setLoading, setError} = searchSlice.actions
+
+export const {
+    setQuery,
+    setActiveTabs,
+    setError,
+    setLoading,
+    setResults,
+    clearResults
+} = searchSlice.actions
+
 
 export default searchSlice.reducer;
